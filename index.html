@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Water Quality Index Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-grid"></div>
+
+  <header class="hero container">
+    <nav class="nav">
+      <div class="brand">
+        <div class="brand-badge">WQI</div>
+        <span>Water Quality Index Calculator</span>
+      </div>
+      <a class="nav-btn" href="#calculator">Open Calculator</a>
+    </nav>
+
+    <div class="hero-grid">
+      <section class="hero-copy card glass">
+        <p class="eyebrow">Environmental Analytics Project</p>
+        <h1>Turn raw water data into a clear quality score.</h1>
+        <p class="hero-text">
+          This interactive website evaluates water quality using key parameters like pH,
+          Dissolved Oxygen (DO), and Biochemical Oxygen Demand (BOD). It calculates a
+          simplified Water Quality Index, classifies the result, and visualizes parameter health.
+        </p>
+        <div class="hero-actions">
+          <a href="#calculator" class="btn primary">Try Live Calculator</a>
+          <a href="#about" class="btn secondary">Project Overview</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <strong>3</strong>
+            <span>Core Parameters</span>
+          </div>
+          <div>
+            <strong>Instant</strong>
+            <span>Live Result</span>
+          </div>
+          <div>
+            <strong>GitHub</strong>
+            <span>Ready Folder</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="hero-panel card glass">
+        <p class="mini-title">Live Example</p>
+        <div class="mini-meter-wrap">
+          <div class="mini-meter">
+            <div class="mini-meter-fill" id="heroMeter"></div>
+          </div>
+          <div>
+            <h2 id="heroScore">82</h2>
+            <p id="heroStatus">Good Quality</p>
+          </div>
+        </div>
+        <ul class="metric-list">
+          <li><span>pH</span><strong>7.3</strong></li>
+          <li><span>DO</span><strong>7.8 mg/L</strong></li>
+          <li><span>BOD</span><strong>2.1 mg/L</strong></li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <section id="calculator" class="card glass section-pad">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Interactive Tool</p>
+          <h2>Calculate Water Quality Index</h2>
+        </div>
+        <button id="sampleBtn" class="btn secondary small">Load Sample Values</button>
+      </div>
+
+      <div class="calculator-grid">
+        <form id="wqiForm" class="input-panel">
+          <label>
+            <span>Sample Name</span>
+            <input type="text" id="sampleName" placeholder="e.g. Irrigation Canal - A" />
+          </label>
+
+          <label>
+            <span>pH Value</span>
+            <input type="number" id="ph" min="0" max="14" step="0.1" value="7.0" required />
+            <small>Ideal water pH is generally close to neutral.</small>
+          </label>
+
+          <label>
+            <span>Dissolved Oxygen (DO) in mg/L</span>
+            <input type="number" id="do" min="0" max="20" step="0.1" value="8.0" required />
+            <small>Higher DO usually indicates healthier water.</small>
+          </label>
+
+          <label>
+            <span>Biochemical Oxygen Demand (BOD) in mg/L</span>
+            <input type="number" id="bod" min="0" max="30" step="0.1" value="2.0" required />
+            <small>Lower BOD usually means cleaner water.</small>
+          </label>
+
+          <div class="inline-actions">
+            <button type="submit" class="btn primary">Calculate WQI</button>
+            <button type="button" id="resetBtn" class="btn ghost">Reset</button>
+          </div>
+        </form>
+
+        <div class="result-panel">
+          <div class="result-top card dark-card">
+            <p class="mini-title">Computed Result</p>
+            <div class="score-ring" id="scoreRing">
+              <div class="score-ring-inner">
+                <span id="scoreValue">0</span>
+                <small>/ 100</small>
+              </div>
+            </div>
+            <h3 id="qualityLabel">Awaiting Input</h3>
+            <p id="qualityMessage">Enter values and calculate the water quality index.</p>
+          </div>
+
+          <div class="breakdown card inner-card">
+            <div class="mini-row"><span>pH Score</span><strong id="phScore">0</strong></div>
+            <div class="mini-row"><span>DO Score</span><strong id="doScore">0</strong></div>
+            <div class="mini-row"><span>BOD Score</span><strong id="bodScore">0</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-wrap card inner-card">
+        <div class="section-head compact">
+          <h3>Parameter Health Visualization</h3>
+          <button id="downloadBtn" class="btn secondary small">Download Report</button>
+        </div>
+        <canvas id="barChart" width="900" height="340" aria-label="Parameter score chart"></canvas>
+      </div>
+    </section>
+
+    <section id="about" class="info-grid">
+      <article class="card glass section-pad">
+        <p class="eyebrow">Project Description</p>
+        <h2>About this project</h2>
+        <p>
+          The Water Quality Index Calculator is a simple web-based project that digitally evaluates
+          water quality using secondary datasets or manually entered values. It converts complex water
+          measurements into a single understandable score and quality category.
+        </p>
+        <p>
+          In this demo, the WQI is estimated using weighted scores from pH, DO, and BOD. The result
+          helps users quickly interpret whether a sample is excellent, good, fair, poor, or unsuitable.
+        </p>
+      </article>
+
+      <article class="card glass section-pad">
+        <p class="eyebrow">Workflow</p>
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>Enter pH, DO, and BOD values from a dataset or water sample.</li>
+          <li>The system converts each parameter into a normalized quality score.</li>
+          <li>Weighted averaging is used to compute the final WQI value.</li>
+          <li>The sample is classified into a water quality category.</li>
+        </ol>
+      </article>
+    </section>
+
+    <section class="card glass section-pad dataset-section">
+      <div class="section-head compact">
+        <div>
+          <p class="eyebrow">Demo Dataset</p>
+          <h2>Example sample records</h2>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Location</th>
+              <th>pH</th>
+              <th>DO</th>
+              <th>BOD</th>
+              <th>WQI</th>
+              <th>Category</th>
+            </tr>
+          </thead>
+          <tbody id="sampleTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>Built for GitHub Pages • Water Quality Index Calculator • HTML, CSS, JavaScript</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
